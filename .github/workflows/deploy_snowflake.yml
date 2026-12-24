@@ -12,6 +12,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Fails before anything is published or deployed unless the repository has set the variable.
+      - name: Require SALTAR_SONAR_QUBE
+        env:
+          SALTAR_SONAR_QUBE: ${{ vars.SALTAR_SONAR_QUBE }}
+        run: |
+          case "$SALTAR_SONAR_QUBE" in
+            SI | NO) ;;
+            *) echo "::error::Set the repository variable SALTAR_SONAR_QUBE to SI or NO before deploying"; exit 1 ;;
+          esac
       - name: Checkout repository
         uses: actions/checkout@v4
 
